@@ -1,0 +1,867 @@
+/* ============================================
+   VARIABLES Y RESET GLOBAL
+   ============================================ */
+
+:root {
+  /* Paleta de colores */
+  --color-vino:        #6B0F1A;
+  --color-vino-oscuro: #4A0A12;
+  --color-vino-claro:  #8B1A2A;
+  --color-negro:       #1A0A0D;
+  --color-oscuro:      #2C1A1D;
+  --color-dorado:      #C9A84C;
+  --color-crema:       #F5ECD7;
+  --color-gris-claro:  #F0E8E0;
+
+  /* Tipografía */
+  --fuente-titulo: 'Georgia', 'Times New Roman', serif;
+  --fuente-cuerpo: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Espaciados */
+  --espaciado-sm:  1rem;
+  --espaciado-md:  2rem;
+  --espaciado-lg:  4rem;
+  --espaciado-xl:  6rem;
+
+  /* Bordes */
+  --radio-borde: 8px;
+
+  /* Sombras */
+  --sombra-suave: 0 4px 20px rgba(107, 15, 26, 0.15);
+  --sombra-fuerte: 0 8px 40px rgba(107, 15, 26, 0.3);
+
+  /* Transiciones */
+  --transicion: all 0.3s ease;
+}
+
+/* Reset */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fuente-cuerpo);
+  background-color: var(--color-negro);
+  color: var(--color-crema);
+  line-height: 1.7;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ============================================
+   HEADER Y NAVEGACIÓN
+   ============================================ */
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: rgba(26, 10, 13, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--espaciado-sm) var(--espaciado-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --- Logo --- */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--fuente-titulo);
+  font-size: 1.4rem;
+  color: var(--color-crema);
+}
+
+.logo-icon {
+  color: var(--color-dorado);
+  font-size: 1.2rem;
+}
+
+.nav-logo strong {
+  color: var(--color-dorado);
+}
+
+/* --- Links de navegación --- */
+.nav-links {
+  display: flex;
+  gap: var(--espaciado-md);
+}
+
+.nav-links a {
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-crema);
+  transition: var(--transicion);
+  position: relative;
+}
+
+/* Línea animada debajo del link al hacer hover */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-dorado);
+  transition: var(--transicion);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a:hover {
+  color: var(--color-dorado);
+}
+
+/* --- Botón CTA --- */
+.nav-cta {
+  background-color: var(--color-vino);
+  color: var(--color-crema);
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radio-borde);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-vino-claro);
+  transition: var(--transicion);
+}
+
+.nav-cta:hover {
+  background-color: var(--color-dorado);
+  color: var(--color-negro);
+  border-color: var(--color-dorado);
+}
+
+/* Ocultar hamburguesa en desktop */
+.nav-hamburguesa {
+  display: none;
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(26, 10, 13, 0.7) 0%,
+    rgba(107, 15, 26, 0.5) 50%,
+    rgba(26, 10, 13, 0.9) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+  padding: var(--espaciado-md);
+  margin-top: 80px;
+}
+
+.hero-eyebrow {
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-dorado);
+  margin-bottom: 1rem;
+}
+
+#hero h1 {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.2;
+  color: var(--color-crema);
+  margin-bottom: 1.5rem;
+}
+
+#hero h1 span {
+  color: var(--color-dorado);
+  font-style: italic;
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  color: rgba(245, 236, 215, 0.85);
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.8;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* --- Botones globales --- */
+.btn-primary {
+  background-color: var(--color-vino);
+  color: var(--color-crema);
+  padding: 0.9rem 2rem;
+  border-radius: var(--radio-borde);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  border: 2px solid var(--color-vino-claro);
+  transition: var(--transicion);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-dorado);
+  color: var(--color-negro);
+  border-color: var(--color-dorado);
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-fuerte);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-crema);
+  padding: 0.9rem 2rem;
+  border-radius: var(--radio-borde);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  border: 2px solid rgba(245, 236, 215, 0.4);
+  transition: var(--transicion);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-dorado);
+  color: var(--color-dorado);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   ESTILOS GLOBALES DE SECCIONES
+   ============================================ */
+
+section {
+  padding: var(--espaciado-lg) var(--espaciado-md);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: var(--espaciado-md);
+}
+
+.section-eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-dorado);
+  margin-bottom: 0.75rem;
+}
+
+.section-header h2 {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--color-crema);
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: rgba(245, 236, 215, 0.7);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   HORARIOS Y TABLA
+   ============================================ */
+
+#horarios {
+  background-color: var(--color-oscuro);
+}
+
+.horarios-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+.horarios-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+/* Cabecera de la tabla */
+.horarios-table thead {
+  background-color: var(--color-vino);
+}
+
+.horarios-table th {
+  padding: 1rem 1.2rem;
+  text-align: left;
+  font-family: var(--fuente-titulo);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-crema);
+}
+
+/* Celdas del cuerpo */
+.horarios-table td {
+  padding: 1rem 1.2rem;
+  color: rgba(245, 236, 215, 0.85);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+}
+
+/* Filas alternas */
+.horarios-table tbody tr:nth-child(even) {
+  background-color: rgba(107, 15, 26, 0.2);
+}
+
+.horarios-table tbody tr:nth-child(odd) {
+  background-color: rgba(26, 10, 13, 0.4);
+}
+
+/* Hover en filas */
+.horarios-table tbody tr:hover {
+  background-color: rgba(201, 168, 76, 0.1);
+  cursor: pointer;
+}
+
+/* Primera columna en dorado */
+.horarios-table td:first-child {
+  color: var(--color-dorado);
+  font-weight: 600;
+}
+
+/* ============================================
+   SOBRE EL FESTIVAL
+   ============================================ */
+
+#festival {
+  background-color: var(--color-negro);
+}
+
+.festival-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: var(--espaciado-lg);
+  align-items: flex-start;
+}
+
+/* --- Columna de texto --- */
+.festival-texto {
+  flex: 1;
+}
+
+.festival-texto h3 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.5rem;
+  color: var(--color-dorado);
+  margin-bottom: 1rem;
+  margin-top: 1.5rem;
+}
+
+.festival-texto h3:first-child {
+  margin-top: 0;
+}
+
+.festival-texto p {
+  color: rgba(245, 236, 215, 0.8);
+  margin-bottom: 1rem;
+  line-height: 1.9;
+}
+
+/* Lista de valores */
+.festival-valores {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.festival-valores li {
+  padding: 0.75rem 1rem;
+  background-color: rgba(107, 15, 26, 0.2);
+  border-left: 3px solid var(--color-vino);
+  border-radius: 0 var(--radio-borde) var(--radio-borde) 0;
+  color: rgba(245, 236, 215, 0.85);
+  transition: var(--transicion);
+}
+
+.festival-valores li:hover {
+  background-color: rgba(107, 15, 26, 0.4);
+  border-left-color: var(--color-dorado);
+  transform: translateX(4px);
+}
+
+/* --- Columna de estadísticas --- */
+.festival-datos {
+  flex: 0 0 280px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.dato-card {
+  background-color: var(--color-oscuro);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: var(--radio-borde);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: var(--transicion);
+}
+
+.dato-card:hover {
+  border-color: var(--color-dorado);
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-suave);
+}
+
+.dato-numero {
+  font-family: var(--fuente-titulo);
+  font-size: 2.5rem;
+  color: var(--color-dorado);
+  line-height: 1;
+}
+
+.dato-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(245, 236, 215, 0.6);
+}
+
+/* ============================================
+   MULTIMEDIA
+   ============================================ */
+
+#multimedia {
+  background-color: var(--color-oscuro);
+}
+
+/* --- Galería --- */
+.galeria-grid {
+  max-width: 1100px;
+  margin: 0 auto var(--espaciado-lg);
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1rem;
+}
+
+.galeria-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radio-borde);
+  cursor: pointer;
+}
+
+.galeria-item img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.galeria-item--grande img {
+  height: 100%;
+  min-height: 400px;
+}
+
+.galeria-item--grande {
+  grid-row: 1 / 3;
+}
+
+/* Zoom al hacer hover */
+.galeria-item:hover img {
+  transform: scale(1.07);
+}
+
+/* Caption con overlay */
+figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem;
+  background: linear-gradient(
+    to top,
+    rgba(26, 10, 13, 0.9),
+    transparent
+  );
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: var(--color-crema);
+  transform: translateY(100%);
+  transition: var(--transicion);
+}
+
+.galeria-item:hover figcaption {
+  transform: translateY(0);
+}
+
+/* --- Video --- */
+.video-container {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.video-container h3 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.5rem;
+  color: var(--color-dorado);
+  margin-bottom: 1.5rem;
+}
+
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  border-radius: var(--radio-borde);
+  overflow: hidden;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+footer {
+  background-color: var(--color-negro);
+  border-top: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--espaciado-lg) var(--espaciado-md);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espaciado-md);
+}
+
+/* --- Brand --- */
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-brand .logo-icon {
+  font-size: 1.5rem;
+  color: var(--color-dorado);
+}
+
+.footer-brand .logo-text {
+  font-family: var(--fuente-titulo);
+  font-size: 1.2rem;
+  color: var(--color-crema);
+}
+
+.footer-brand strong {
+  color: var(--color-dorado);
+}
+
+.footer-tagline {
+  font-size: 0.85rem;
+  color: rgba(245, 236, 215, 0.5);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* --- Títulos de columna --- */
+footer h4 {
+  font-family: var(--fuente-titulo);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-dorado);
+  margin-bottom: 1.25rem;
+}
+
+/* --- Contacto --- */
+.footer-contacto address {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-contacto p {
+  font-size: 0.85rem;
+  color: rgba(245, 236, 215, 0.65);
+  line-height: 1.6;
+}
+
+.footer-contacto a {
+  color: rgba(245, 236, 215, 0.65);
+  transition: var(--transicion);
+}
+
+.footer-contacto a:hover {
+  color: var(--color-dorado);
+}
+
+/* --- Links rápidos --- */
+.footer-links ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer-links a {
+  font-size: 0.85rem;
+  color: rgba(245, 236, 215, 0.65);
+  transition: var(--transicion);
+  position: relative;
+  padding-left: 0;
+}
+
+.footer-links a:hover {
+  color: var(--color-dorado);
+  padding-left: 8px;
+}
+
+/* --- Redes sociales --- */
+.redes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.redes-list a {
+  font-size: 0.85rem;
+  color: rgba(245, 236, 215, 0.65);
+  transition: var(--transicion);
+}
+
+.redes-list a:hover {
+  color: var(--color-dorado);
+}
+
+/* --- Línea de copyright --- */
+.footer-bottom {
+  border-top: 1px solid rgba(201, 168, 76, 0.15);
+  padding: 1.5rem var(--espaciado-md);
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-bottom p {
+  font-size: 0.8rem;
+  color: rgba(245, 236, 215, 0.4);
+}
+
+/* ============================================
+   MEDIA QUERIES — RESPONSIVIDAD
+   ============================================ */
+
+/* --- TABLET (max 1024px) --- */
+@media (max-width: 1024px) {
+
+  .nav-links {
+    gap: 1rem;
+  }
+
+  .festival-container {
+    flex-direction: column;
+  }
+
+  .festival-datos {
+    flex: none;
+    width: 100%;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- MÓVIL (max 768px) --- */
+@media (max-width: 768px) {
+
+  :root {
+    --espaciado-lg: 3rem;
+    --espaciado-md: 1.2rem;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  /* Mostrar y estilar hamburguesa en móvil */
+  .nav-hamburguesa {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .nav-hamburguesa span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-crema);
+    transition: var(--transicion);
+  }
+
+  .nav-hamburguesa.activo span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-hamburguesa.activo span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-hamburguesa.activo span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .nav-links.activo {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: rgba(26, 10, 13, 0.98);
+    padding: 1.5rem var(--espaciado-md);
+    gap: 1.2rem;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+  }
+
+  nav {
+    justify-content: space-between;
+  }
+
+  #hero {
+    background-attachment: scroll;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    text-align: center;
+  }
+
+  .horarios-table {
+    font-size: 0.8rem;
+  }
+
+  .horarios-table th,
+  .horarios-table td {
+    padding: 0.75rem 0.6rem;
+  }
+
+  .festival-datos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .galeria-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .galeria-item--grande {
+    grid-row: auto;
+  }
+
+  .galeria-item--grande img {
+    min-height: 250px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+}
+/* ============================================
+   ANIMACIONES AL HACER SCROLL
+   ============================================ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
